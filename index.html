@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Ticket Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            background: #007BFF;
+            color: white;
+            padding: 20px;
+            width: 100%;
+        }
+
+        h1 {
+            margin: 10px 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .button:hover {
+            background-color: #218838;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Home Page -->
+<div id="homePage" class="page">
+    <header>
+        <h1>Welcome to Airline Ticket Booking</h1>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>Book Your Flight Today!</h2>
+            <p>Click below to fill out the application form.</p>
+            <button class="button" onclick="showPage('formPage')">Book Now</button>
+        </section>
+    </main>
+</div>
+
+<!-- Application Form Page -->
+<div id="formPage" class="page hidden">
+    <header>
+        <h1>Ticket Booking Form</h1>
+    </header>
+    <main>
+        <form id="bookingForm" onsubmit="handleSubmit(event)">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="departure">Departure City:</label>
+            <input type="text" id="departure" name="departure" required>
+            
+            <label for="destination">Destination City:</label>
+            <input type="text" id="destination" name="destination" required>
+            
+            <label for="date">Travel Date:</label>
+            <input type="date" id="date" name="date" required>
+            
+            <button type="submit" class="button">Submit</button>
+        </form>
+        <button class="button" onclick="showPage('homePage')">Back to Home</button>
+    </main>
+</div>
+
+<!-- Confirmation Page -->
+<div id="confirmationPage" class="page hidden">
+    <header>
+        <h1>Thank You for Your Booking!</h1>
+    </header>
+    <main>
+        <p>Your ticket has been booked successfully.</p>
+        <p>We will send a confirmation email shortly.</p>
+        <button class="button" onclick="showPage('homePage')">Return to Home</button>
+    </main>
+</div>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => {
+            page.classList.add('hidden');
+        });
+        document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        showPage('confirmationPage');
+    }
+</script>
+
+</body>
+</html>
